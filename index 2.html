@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IRON LOG" />
+  <meta name="theme-color" content="#F4F5F7" />
+  <title>IRON LOG · 清冷风训练手账</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111315'/%3E%3Cline x1='14' y1='32' x2='50' y2='32' stroke='%23E5E7EB' stroke-width='2.5' stroke-linecap='square'/%3E%3Crect x='17' y='21' width='4.5' height='22' fill='%23E5E7EB'/%3E%3Crect x='42.5' y='21' width='4.5' height='22' fill='%23E5E7EB'/%3E%3Crect x='11.5' y='25' width='3' height='14' fill='%239CA3AF'/%3E%3Crect x='49.5' y='25' width='3' height='14' fill='%239CA3AF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23111315'/%3E%3Crect x='24' y='24' width='132' height='132' fill='none' stroke='%23262A30' stroke-width='2'/%3E%3Cline x1='40' y1='90' x2='140' y2='90' stroke='%23F3F4F6' stroke-width='6' stroke-linecap='square'/%3E%3Crect x='50' y='58' width='12' height='64' fill='%23F3F4F6'/%3E%3Crect x='118' y='58' width='12' height='64' fill='%23F3F4F6'/%3E%3Crect x='34' y='70' width='8' height='40' fill='%239CA3AF'/%3E%3Crect x='138' y='70' width='8' height='40' fill='%239CA3AF'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --surface-muted: #ECEEF2;
+      --border: #DFE3E8;
+      --border-strong: #C9D0D8;
+      --ink: #111315;
+      --ink-sub: #5A6270;
+      --ink-muted: #949CA8;
+      --steel: #3B556E;
+      --warn: #9E3F39;
+      --warn-bg: #FBF3F2;
+      --warn-border: #E9D0CE;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      padding: 14px 16px calc(86px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Compact Header Rest Timer */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .timer-pill.running {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .timer-time {
+      font-weight: 600;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Sample notice */
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--steel);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    .notice-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Page Sections */
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page-view.active {
+      display: flex;
+    }
+
+    /* Quick Voice & One-Line Input */
+    .quick-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+    }
+
+    .quick-actions-inline {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .voice-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .voice-input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .voice-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .mic-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mic-btn.listening {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #FFFFFF;
+    }
+
+    .parse-btn {
+      height: 38px;
+      padding: 0 13px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Split tabs */
+    .split-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .split-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .split-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sub);
+      border-radius: 6px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .split-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Session Card */
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .session-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-head.clickable {
+      cursor: pointer;
+      border-bottom: none;
+    }
+
+    .session-head.expanded {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .session-date {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .session-split {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      border-radius: 4px;
+    }
+
+    .session-warn-dot {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      border-radius: 4px;
+    }
+
+    .session-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Exercise Block */
+    .exercise-item {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .exercise-item + .exercise-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ex-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ex-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ex-tool-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-sub);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .ex-tool-btn.del {
+      color: var(--ink-muted);
+      border-color: transparent;
+      background: transparent;
+      padding: 3px 6px;
+    }
+
+    .sets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .set-row.done {
+      background: #F0F3F6;
+      border-color: #CBD5E1;
+    }
+
+    .set-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .warmup-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .warmup-badge.active {
+      background: var(--steel);
+      border-color: var(--steel);
+      color: #FFFFFF;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 4px;
+    }
+
+    .step-btn {
+      width: 25px;
+      height: 27px;
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-val {
+      padding: 0 5px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .check-btn {
+      width: 27px;
+      height: 27px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .check-btn.done {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Dedicated Margin Note Box */
+    .note-box {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      background: #FAFBFD;
+      border: 1px dashed var(--border-strong);
+      border-left: 3px solid var(--steel);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .note-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: var(--warn);
+    }
+
+    .note-box.empty {
+      border-left-color: var(--border-strong);
+      background: transparent;
+    }
+
+    .note-content {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .note-box.warn .note-content {
+      color: var(--warn);
+    }
+
+    .note-box.empty .note-content {
+      color: var(--ink-muted);
+    }
+
+    .note-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-sub);
+      margin-right: 6px;
+    }
+
+    /* Notes Feed Card (for 批注 tab) */
+    .note-feed-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--steel);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .note-feed-card.warn {
+      border-left-color: var(--warn);
+      background: #FFFDFC;
+    }
+
+    .note-feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    .note-feed-ex {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .note-feed-body {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .note-feed-card.warn .note-feed-body {
+      color: var(--warn);
+    }
+
+    /* Empty State */
+    .empty-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-sub);
+      font-size: 13px;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Bottom 3-Tab Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      padding: 8px 16px calc(10px + var(--safe-bottom));
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 6px 4px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--ink);
+      background: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 21, 0.36);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 520px) {
+      .overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 520px) {
+      .sheet {
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding-bottom: 20px;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 0 11px;
+      font-size: 14px;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .textarea-ctrl {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .q-tag {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-sub);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .split-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .split-pill {
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-sub);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .split-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 42px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .danger-btn {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .timer-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">IRON LOG</span>
+        <span class="brand-sub" id="headerSub">今日训练</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="timer-pill" id="headerTimerBtn" title="组间休息计时">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <polyline points="12 9 12 13 15 15"></polyline>
+          </svg>
+          <span class="timer-time" id="timerText">00:00</span>
+        </button>
+        <button type="button" class="btn-icon" id="openSettingsBtn" aria-label="设置与备份">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="1.5"></circle>
+            <circle cx="19" cy="12" r="1.5"></circle>
+            <circle cx="5" cy="12" r="1.5"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="notice-bar" id="sampleNotice" style="display: none;">
+      <span>已按备忘录整理了 4 次历史示例，可在「历史」页查看</span>
+      <button type="button" class="notice-btn" id="clearSampleBtn">清空示例</button>
+    </div>
+
+    <!-- PAGE 1: TODAY -->
+    <div class="page-view active" id="pageToday">
+      <section class="quick-panel">
+        <div class="quick-top">
+          <span class="quick-label">语音 / 一句话速记</span>
+          <div class="quick-actions-inline">
+            <button type="button" class="mini-btn" id="cloneLastBtn">复用上次</button>
+            <button type="button" class="mini-btn" id="openAddBtn">+ 手动添动作</button>
+          </div>
+        </div>
+        <div class="voice-row">
+          <input
+            type="text"
+            class="voice-input"
+            id="quickInput"
+            placeholder="如：下拉 30kg 三组 40kg 一组（腰不舒服）"
+          />
+          <button type="button" class="mic-btn" id="micBtn" aria-label="语音输入">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          <button type="button" class="parse-btn" id="parseBtn">记入</button>
+        </div>
+      </section>
+
+      <div id="todayContainer" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </div>
+
+    <!-- PAGE 2: HISTORY -->
+    <div class="page-view" id="pageHistory">
+      <div class="split-tabs" id="historySplitTabs"></div>
+      <div id="historyContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <!-- PAGE 3: NOTES / FEEDBACK -->
+    <div class="page-view" id="pageNotes">
+      <div class="split-tabs" id="notesFilterTabs"></div>
+      <div id="notesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom 3-Tab Nav -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab active" data-page="today">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <line x1="8" y1="10" x2="16" y2="10"></line>
+        <line x1="8" y1="14" x2="13" y2="14"></line>
+      </svg>
+      <span>今日</span>
+    </button>
+    <button type="button" class="nav-tab" data-page="history">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polyline points="12 7 12 12 15 14"></polyline>
+      </svg>
+      <span>历史</span>
+    </button>
+    <button type="button" class="nav-tab" data-page="notes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+      <span>批注</span>
+    </button>
+  </nav>
+
+  <!-- Rest Timer Modal -->
+  <div class="overlay" id="timerOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <span class="sheet-title">组间休息计时</span>
+        <button type="button" class="close-btn" id="closeTimerBtn">✕</button>
+      </div>
+      <div class="timer-sheet-grid">
+        <button type="button" class="secondary-btn timer-choice" data-sec="60" style="margin:0;">60 秒</button>
+        <button type="button" class="secondary-btn timer-choice" data-sec="90" style="margin:0;">90 秒</button>
+        <button type="button" class="secondary-btn timer-choice" data-sec="120" style="margin:0;">120 秒</button>
+      </div>
+      <button type="button" class="danger-btn" id="stopTimerBtn">停止计时</button>
+    </div>
+  </div>
+
+  <!-- Add Exercise Modal -->
+  <div class="overlay" id="addOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <span class="sheet-title">记录动作</span>
+        <button type="button" class="close-btn" id="closeAddBtn">✕</button>
+      </div>
+      <form id="addForm">
+        <div class="field-group">
+          <span class="field-label">训练部位</span>
+          <div class="split-pills" id="modalSplitPills"></div>
+        </div>
+        <div class="field-group" style="display:grid;grid-template-columns:1fr 132px;gap:8px;">
+          <div>
+            <span class="field-label">动作名称</span>
+            <input type="text" class="input-ctrl" id="addNameInput" placeholder="如：固定划船" required />
+          </div>
+          <div>
+            <span class="field-label">日期</span>
+            <input type="date" class="input-ctrl" id="addDateInput" required />
+          </div>
+        </div>
+        <div class="field-group" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <span class="field-label">重量 (kg)</span>
+            <input type="number" step="0.5" min="0" inputmode="decimal" class="input-ctrl" id="addWeightInput" placeholder="30" required />
+          </div>
+          <div>
+            <span class="field-label">组数</span>
+            <input type="number" step="1" min="1" inputmode="numeric" class="input-ctrl" id="addSetsInput" value="4" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <span class="field-label">旁注 / 体感批注（选填）</span>
+          <input type="text" class="input-ctrl" id="addNoteInput" placeholder="如：手臂借力、腰不舒服" />
+        </div>
+        <button type="submit" class="primary-btn">保存动作</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Note Editor Modal -->
+  <div class="overlay" id="noteOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <span class="sheet-title" id="noteModalTitle">动作批注</span>
+        <button type="button" class="close-btn" id="closeNoteBtn">✕</button>
+      </div>
+      <div class="field-label">快捷体感标签（点击追加）</div>
+      <div class="quick-tags" id="quickNoteTags">
+        <button type="button" class="q-tag">手臂借力</button>
+        <button type="button" class="q-tag">腰部不适</button>
+        <button type="button" class="q-tag">肩部代偿</button>
+        <button type="button" class="q-tag">略显吃力</button>
+        <button type="button" class="q-tag">没做满</button>
+        <button type="button" class="q-tag">发力感极佳</button>
+        <button type="button" class="q-tag">下次可加重</button>
+      </div>
+      <div class="field-group">
+        <span class="field-label">详细批注</span>
+        <textarea class="textarea-ctrl" id="noteTextarea" placeholder="记录发力感、哪里不适、是否需要调整重量…"></textarea>
+      </div>
+      <button type="button" class="primary-btn" id="saveNoteBtn">保存批注</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <span class="sheet-title">数据与备份</span>
+        <button type="button" class="close-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <button type="button" class="secondary-btn" id="exportBtn">导出训练记录 (JSON)</button>
+      <button type="button" class="secondary-btn" id="importBtn">导入备份文件</button>
+      <input type="file" accept=".json,application/json" id="importInput" style="display:none;" />
+      <button type="button" class="danger-btn" id="clearAllBtn">清空全部记录</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'iron_log_sessions_v1';
+      const META_KEY = 'iron_log_meta_v1';
+      const SPLITS = ['全部', '胸', '背', '肩·臂', '腿'];
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function getTodayStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      const INITIAL_SAMPLE = [
+        {
+          id: 'ses_1120',
+          date: '2026-11-20',
+          split: '背',
+          exercises: [
+            {
+              id: 'ex_1',
+              name: '固定划船',
+              sets: [
+                { weight: 20, count: 1, warmup: true, done: true },
+                { weight: 20, count: 1, warmup: false, done: true },
+                { weight: 30, count: 4, warmup: false, done: true }
+              ],
+              note: ''
+            },
+            {
+              id: 'ex_2',
+              name: '下拉',
+              sets: [
+                { weight: 30, count: 3, warmup: false, done: true },
+                { weight: 40, count: 1, warmup: false, done: true },
+                { weight: 45, count: 1, warmup: false, done: true }
+              ],
+              note: '腰不舒服 · 疑似借力'
+            },
+            {
+              id: 'ex_3',
+              name: '体感划船',
+              sets: [
+                { weight: 15, count: 4, warmup: false, done: true },
+                { weight: 30, count: 1, warmup: false, done: true }
+              ],
+              note: '15kg 为容量组'
+            },
+            {
+              id: 'ex_4',
+              name: '单臂下拉',
+              sets: [{ weight: 8, count: 5, warmup: false, done: true }],
+              note: ''
+            }
+          ]
+        },
+        {
+          id: 'ses_1118',
+          date: '2026-11-18',
+          split: '肩·臂',
+          exercises: [
+            {
+              id: 'ex_5',
+              name: '推肩',
+              sets: [
+                { weight: 15, count: 2, warmup: true, done: true },
+                { weight: 15, count: 3, warmup: false, done: true },
+                { weight: 17.5, count: 3, warmup: false, done: true }
+              ],
+              note: ''
+            },
+            {
+              id: 'ex_6',
+              name: '固定龙门飞鸟',
+              sets: [{ weight: 10, count: 4, warmup: false, done: true }],
+              note: '没做满'
+            },
+            {
+              id: 'ex_7',
+              name: '龙门架下拉（三头）',
+              sets: [{ weight: 30, count: 4, warmup: false, done: true }],
+              note: ''
+            },
+            {
+              id: 'ex_8',
+              name: '固定臂屈伸',
+              sets: [
+                { weight: 40, count: 3, warmup: false, done: true },
+                { weight: 50, count: 2, warmup: false, done: true }
+              ],
+              note: ''
+            },
+            {
+              id: 'ex_9',
+              name: '腹部',
+              sets: [{ weight: 17.5, count: 4, warmup: false, done: true }],
+              note: ''
+            }
+          ]
+        },
+        {
+          id: 'ses_1117',
+          date: '2026-11-17',
+          split: '背',
+          exercises: [
+            {
+              id: 'ex_10',
+              name: '下拉',
+              sets: [{ weight: 40, count: 5, warmup: false, done: true }],
+              note: ''
+            },
+            {
+              id: 'ex_11',
+              name: '固定划船窄距',
+              sets: [
+                { weight: 25, count: 3, warmup: false, done: true },
+                { weight: 30, count: 2, warmup: false, done: true }
+              ],
+              note: ''
+            }
+          ]
+        },
+        {
+          id: 'ses_1116',
+          date: '2026-11-16',
+          split: '胸',
+          exercises: [
+            {
+              id: 'ex_12',
+              name: '卧推',
+              sets: [
+                { weight: 15, count: 3, warmup: false, done: true },
+                { weight: 17.5, count: 2, warmup: false, done: true }
+              ],
+              note: '15 和 17.5 略显吃力'
+            },
+            {
+              id: 'ex_13',
+              name: '上斜卧推',
+              sets: [{ weight: 15, count: 4, warmup: false, done: true }],
+              note: ''
+            },
+            {
+              id: 'ex_14',
+              name: '下胸',
+              sets: [{ weight: 54, count: 4, warmup: false, done: true }],
+              note: ''
+            }
+          ]
+        }
+      ];
+
+      let meta = Object.assign({ isSample: true }, loadJSON(META_KEY, {}));
+      let sessions = loadJSON(STORAGE_KEY, null);
+      if (!Array.isArray(sessions)) {
+        sessions = INITIAL_SAMPLE;
+        saveJSON(STORAGE_KEY, sessions);
+        saveJSON(META_KEY, meta);
+      }
+
+      let currentPage = 'today'; // today | history | notes
+      let historySplit = '全部';
+      let notesFilter = 'all'; // all | warn
+      let expandedHistoryIds = {};
+      let modalSplit = '背';
+      let editingNoteTarget = null;
+      let toastTimer = null;
+      let timerInterval = null;
+      let timerRemaining = 0;
+      let clearArmed = false;
+
+      const headerSubEl = document.getElementById('headerSub');
+      const sampleNoticeEl = document.getElementById('sampleNotice');
+      const todayContainerEl = document.getElementById('todayContainer');
+      const historySplitTabsEl = document.getElementById('historySplitTabs');
+      const historyContainerEl = document.getElementById('historyContainer');
+      const notesFilterTabsEl = document.getElementById('notesFilterTabs');
+      const notesContainerEl = document.getElementById('notesContainer');
+
+      const quickInputEl = document.getElementById('quickInput');
+      const micBtnEl = document.getElementById('micBtn');
+      const headerTimerBtn = document.getElementById('headerTimerBtn');
+      const timerTextEl = document.getElementById('timerText');
+      const toastEl = document.getElementById('toast');
+
+      const timerOverlay = document.getElementById('timerOverlay');
+      const addOverlay = document.getElementById('addOverlay');
+      const modalSplitPills = document.getElementById('modalSplitPills');
+      const addDateInput = document.getElementById('addDateInput');
+      const addNameInput = document.getElementById('addNameInput');
+      const addWeightInput = document.getElementById('addWeightInput');
+      const addSetsInput = document.getElementById('addSetsInput');
+      const addNoteInput = document.getElementById('addNoteInput');
+
+      const noteOverlay = document.getElementById('noteOverlay');
+      const noteModalTitle = document.getElementById('noteModalTitle');
+      const noteTextarea = document.getElementById('noteTextarea');
+
+      const settingsOverlay = document.getElementById('settingsOverlay');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const importInput = document.getElementById('importInput');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } catch (e) {}
+      }
+
+      function startTimer(sec) {
+        clearInterval(timerInterval);
+        timerRemaining = sec;
+        updateTimerUI();
+        if (sec <= 0) return;
+        timerInterval = setInterval(() => {
+          timerRemaining -= 1;
+          if (timerRemaining <= 0) {
+            clearInterval(timerInterval);
+            timerRemaining = 0;
+            updateTimerUI();
+            playChime();
+            showToast('组间休息结束');
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const m = Math.floor(timerRemaining / 60);
+        const s = timerRemaining % 60;
+        timerTextEl.textContent = pad(m) + ':' + pad(s);
+        headerTimerBtn.classList.toggle('running', timerRemaining > 0);
+      }
+
+      function cnNumToInt(str) {
+        const map = { '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+        if (/^\d+$/.test(str)) return parseInt(str, 10);
+        return map[str] || 1;
+      }
+
+      function inferSplit(name) {
+        if (/胸|卧推|飞鸟/.test(name)) return '胸';
+        if (/背|下拉|划船|引体/.test(name)) return '背';
+        if (/肩|推举|平举|三头|二头|臂|腹/.test(name)) return '肩·臂';
+        if (/腿|深蹲|硬拉|腿举|臀/.test(name)) return '腿';
+        return '背';
+      }
+
+      function parseQuickEntry(raw) {
+        let text = raw.trim();
+        if (!text) return null;
+
+        let note = '';
+        const parenMatch = text.match(/[（(]([^）)]+)[）)]/);
+        if (parenMatch) {
+          note = parenMatch[1].trim();
+          text = text.replace(parenMatch[0], ' ').trim();
+        }
+
+        const firstNumIdx = text.search(/\d/);
+        let name = firstNumIdx > 0 ? text.slice(0, firstNumIdx).trim() : text;
+        name = name.replace(/[,，。]/g, '').trim() || '自定义动作';
+        const rest = firstNumIdx > 0 ? text.slice(firstNumIdx) : '';
+
+        const sets = [];
+        const pairRegex = /(\d+(?:\.\d+)?)\s*(?:kg|公斤|磅)?\s*(?:(热身)\s*)?(?:([一二两三四五六七八九十\d]+)\s*组)?/gi;
+        let match;
+        let lastEnd = 0;
+        while ((match = pairRegex.exec(rest)) !== null) {
+          if (match[0].trim() === '') continue;
+          sets.push({
+            weight: parseFloat(match[1]),
+            count: match[3] ? cnNumToInt(match[3]) : 4,
+            warmup: Boolean(match[2]),
+            done: false
+          });
+          lastEnd = pairRegex.lastIndex;
+        }
+
+        const trailing = rest.slice(lastEnd).replace(/^[,，\s]+/, '').trim();
+        if (trailing && !note) note = trailing;
+        if (sets.length === 0) sets.push({ weight: 20, count: 4, warmup: false, done: false });
+
+        return { name, sets, note, split: inferSplit(name) };
+      }
+
+      function addExerciseToSession(dateStr, split, exercise) {
+        let session = sessions.find((s) => s.date === dateStr && s.split === split);
+        if (!session) {
+          session = { id: 'ses_' + Date.now(), date: dateStr, split, exercises: [] };
+          sessions.unshift(session);
+        }
+        session.exercises.push(exercise);
+        meta.isSample = false;
+        saveJSON(STORAGE_KEY, sessions);
+        saveJSON(META_KEY, meta);
+        render();
+      }
+
+      function isWarnNote(note) {
+        return /不舒服|借力|痛|疼|吃力|没做满|代偿|伤/.test(note || '');
+      }
+
+      function formatShortDate(dateStr) {
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        return Number(parts[1]) + '.' + pad(Number(parts[2]));
+      }
+
+      function buildExerciseElement(ses, ex) {
+        const exEl = document.createElement('div');
+        exEl.className = 'exercise-item';
+
+        const exHeader = document.createElement('div');
+        exHeader.className = 'ex-header';
+        exHeader.innerHTML =
+          '<span class="ex-name">' + ex.name + '</span>' +
+          '<div class="ex-tools">' +
+            '<button type="button" class="ex-tool-btn add-tier">+ 加重量段</button>' +
+            '<button type="button" class="ex-tool-btn del" title="删除动作">✕</button>' +
+          '</div>';
+
+        exHeader.querySelector('.add-tier').addEventListener('click', () => {
+          const lastSet = ex.sets[ex.sets.length - 1] || { weight: 20, count: 3 };
+          ex.sets.push({ weight: lastSet.weight + 5, count: 2, warmup: false, done: false });
+          saveJSON(STORAGE_KEY, sessions);
+          render();
+        });
+
+        exHeader.querySelector('.del').addEventListener('click', () => {
+          ses.exercises = ses.exercises.filter((item) => item.id !== ex.id);
+          if (ses.exercises.length === 0) {
+            sessions = sessions.filter((item) => item.id !== ses.id);
+          }
+          saveJSON(STORAGE_KEY, sessions);
+          render();
+          showToast('已移除动作');
+        });
+
+        exEl.appendChild(exHeader);
+
+        const setsWrap = document.createElement('div');
+        setsWrap.className = 'sets-list';
+
+        ex.sets.forEach((st, idx) => {
+          const row = document.createElement('div');
+          row.className = 'set-row' + (st.done ? ' done' : '');
+          row.innerHTML =
+            '<div class="set-left">' +
+              '<button type="button" class="warmup-badge' + (st.warmup ? ' active' : '') + '">热身</button>' +
+              '<div class="stepper">' +
+                '<button type="button" class="step-btn w-dec">−</button>' +
+                '<span class="step-val">' + st.weight + 'kg</span>' +
+                '<button type="button" class="step-btn w-inc">+</button>' +
+              '</div>' +
+              '<div class="stepper">' +
+                '<button type="button" class="step-btn s-dec">−</button>' +
+                '<span class="step-val">' + st.count + '组</span>' +
+                '<button type="button" class="step-btn s-inc">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="check-btn' + (st.done ? ' done' : '') + '">✓</button>';
+
+          row.querySelector('.warmup-badge').addEventListener('click', () => {
+            st.warmup = !st.warmup;
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+          });
+
+          row.querySelector('.w-dec').addEventListener('click', () => {
+            st.weight = Math.max(0, Math.round((st.weight - 2.5) * 10) / 10);
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+          });
+
+          row.querySelector('.w-inc').addEventListener('click', () => {
+            st.weight = Math.round((st.weight + 2.5) * 10) / 10;
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+          });
+
+          row.querySelector('.s-dec').addEventListener('click', () => {
+            if (st.count <= 1 && ex.sets.length > 1) {
+              ex.sets.splice(idx, 1);
+            } else {
+              st.count = Math.max(1, st.count - 1);
+            }
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+          });
+
+          row.querySelector('.s-inc').addEventListener('click', () => {
+            st.count += 1;
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+          });
+
+          row.querySelector('.check-btn').addEventListener('click', () => {
+            st.done = !st.done;
+            saveJSON(STORAGE_KEY, sessions);
+            render();
+            if (st.done) {
+              startTimer(90);
+              showToast('已完成 · 开始 90s 组间休息');
+            }
+          });
+
+          setsWrap.appendChild(row);
+        });
+
+        exEl.appendChild(setsWrap);
+
+        const hasNote = Boolean(ex.note && ex.note.trim());
+        const noteBox = document.createElement('div');
+        noteBox.className = 'note-box' + (hasNote ? (isWarnNote(ex.note) ? ' warn' : '') : ' empty');
+        const safeNote = hasNote ? ex.note.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '点击添加批注（如：手臂借力、腰不舒服）';
+        noteBox.innerHTML =
+          '<div class="note-content"><span class="note-tag">批注</span>' + safeNote + '</div>' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+
+        noteBox.addEventListener('click', () => {
+          editingNoteTarget = { sessionId: ses.id, exerciseId: ex.id };
+          noteModalTitle.textContent = ex.name + ' · 动作批注';
+          noteTextarea.value = ex.note || '';
+          noteOverlay.classList.add('open');
+        });
+
+        exEl.appendChild(noteBox);
+        return exEl;
+      }
+
+      function cloneSessionToToday(source) {
+        const today = getTodayStr();
+        const clonedExercises = source.exercises.map((ex, i) => ({
+          id: 'ex_' + Date.now() + '_' + i,
+          name: ex.name,
+          sets: ex.sets.map((st) => ({ weight: st.weight, count: st.count, warmup: st.warmup, done: false })),
+          note: ''
+        }));
+
+        const existingToday = sessions.find((s) => s.date === today && s.split === source.split);
+        if (existingToday) {
+          existingToday.exercises = existingToday.exercises.concat(clonedExercises);
+        } else {
+          sessions.unshift({
+            id: 'ses_' + Date.now(),
+            date: today,
+            split: source.split,
+            exercises: clonedExercises
+          });
+        }
+        meta.isSample = false;
+        saveJSON(STORAGE_KEY, sessions);
+        saveJSON(META_KEY, meta);
+        switchPage('today');
+        showToast('已复用「' + source.split + '」到今日训练');
+      }
+
+      function renderTodayPage() {
+        const today = getTodayStr();
+        const todaySessions = sessions.filter((s) => s.date === today);
+
+        if (todaySessions.length === 0) {
+          todayContainerEl.innerHTML =
+            '<div class="empty-card">' +
+              '<div>今天（' + formatShortDate(today) + '）还没有训练记录</div>' +
+              '<div class="empty-actions">' +
+                '<button type="button" class="mini-btn" id="emptyCloneBtn">复用最近一次训练</button>' +
+                '<button type="button" class="mini-btn" id="emptyAddBtn">+ 添加今日动作</button>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('emptyCloneBtn').addEventListener('click', () => {
+            if (sessions.length === 0) {
+              showToast('暂无历史训练可复用');
+              return;
+            }
+            const sorted = sessions.slice().sort((a, b) => b.date.localeCompare(a.date));
+            cloneSessionToToday(sorted[0]);
+          });
+          document.getElementById('emptyAddBtn').addEventListener('click', () => openAddModal());
+          return;
+        }
+
+        todayContainerEl.innerHTML = '';
+        todaySessions.forEach((ses) => {
+          const card = document.createElement('section');
+          card.className = 'session-card';
+          const totalSets = ses.exercises.reduce((sum, ex) => sum + ex.sets.reduce((s2, st) => s2 + st.count, 0), 0);
+          const head = document.createElement('div');
+          head.className = 'session-head';
+          head.innerHTML =
+            '<div class="session-title-wrap">' +
+              '<span class="session-date">今天 · ' + formatShortDate(ses.date) + '</span>' +
+              '<span class="session-split">' + ses.split + '</span>' +
+            '</div>' +
+            '<div class="session-meta">' + ses.exercises.length + ' 动作 · ' + totalSets + ' 组</div>';
+          card.appendChild(head);
+          ses.exercises.forEach((ex) => card.appendChild(buildExerciseElement(ses, ex)));
+          todayContainerEl.appendChild(card);
+        });
+      }
+
+      function renderHistoryPage() {
+        historySplitTabsEl.innerHTML = '';
+        SPLITS.forEach((sp) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'split-tab' + (historySplit === sp ? ' active' : '');
+          btn.textContent = sp;
+          btn.addEventListener('click', () => {
+            historySplit = sp;
+            render();
+          });
+          historySplitTabsEl.appendChild(btn);
+        });
+
+        const filtered = sessions
+          .filter((s) => historySplit === '全部' || s.split === historySplit)
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        if (filtered.length === 0) {
+          historyContainerEl.innerHTML = '<div class="empty-card">当前部位暂无历史训练记录</div>';
+          return;
+        }
+
+        historyContainerEl.innerHTML = '';
+        filtered.forEach((ses) => {
+          const isOpen = Boolean(expandedHistoryIds[ses.id]);
+          const card = document.createElement('section');
+          card.className = 'session-card';
+          const totalSets = ses.exercises.reduce((sum, ex) => sum + ex.sets.reduce((s2, st) => s2 + st.count, 0), 0);
+          const warnCount = ses.exercises.filter((ex) => isWarnNote(ex.note)).length;
+
+          const head = document.createElement('div');
+          head.className = 'session-head clickable' + (isOpen ? ' expanded' : '');
+          head.innerHTML =
+            '<div class="session-title-wrap">' +
+              '<span class="session-date">' + formatShortDate(ses.date) + '</span>' +
+              '<span class="session-split">' + ses.split + '</span>' +
+              (warnCount > 0 ? '<span class="session-warn-dot">' + warnCount + ' 批注</span>' : '') +
+            '</div>' +
+            '<div class="session-meta">' +
+              '<span>' + ses.exercises.length + ' 动作 · ' + totalSets + ' 组</span>' +
+              '<span>' + (isOpen ? '▾' : '▸') + '</span>' +
+            '</div>';
+
+          head.addEventListener('click', () => {
+            expandedHistoryIds[ses.id] = !isOpen;
+            render();
+          });
+
+          card.appendChild(head);
+
+          if (isOpen) {
+            const actionBar = document.createElement('div');
+            actionBar.style.cssText = 'padding:8px 14px;background:#FAFBFD;border-bottom:1px solid var(--border);display:flex;justify-content:flex-end;';
+            const cloneBtn = document.createElement('button');
+            cloneBtn.type = 'button';
+            cloneBtn.className = 'mini-btn';
+            cloneBtn.textContent = '复用此日动作到今天';
+            cloneBtn.addEventListener('click', () => cloneSessionToToday(ses));
+            actionBar.appendChild(cloneBtn);
+            card.appendChild(actionBar);
+
+            ses.exercises.forEach((ex) => card.appendChild(buildExerciseElement(ses, ex)));
+          }
+
+          historyContainerEl.appendChild(card);
+        });
+      }
+
+      function renderNotesPage() {
+        notesFilterTabsEl.innerHTML = '';
+        [
+          { id: 'all', label: '全部批注' },
+          { id: 'warn', label: '不适 / 借力提醒' }
+        ].forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'split-tab' + (notesFilter === tab.id ? ' active' : '');
+          btn.textContent = tab.label;
+          btn.addEventListener('click', () => {
+            notesFilter = tab.id;
+            render();
+          });
+          notesFilterTabsEl.appendChild(btn);
+        });
+
+        const items = [];
+        sessions
+          .slice()
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .forEach((ses) => {
+            ses.exercises.forEach((ex) => {
+              if (!ex.note || !ex.note.trim()) return;
+              const warn = isWarnNote(ex.note);
+              if (notesFilter === 'warn' && !warn) return;
+              items.push({ ses, ex, warn });
+            });
+          });
+
+        if (items.length === 0) {
+          notesContainerEl.innerHTML = '<div class="empty-card">暂无相关批注<br/>在动作下方点击「批注」即可记录体感与不适</div>';
+          return;
+        }
+
+        notesContainerEl.innerHTML = '';
+        items.forEach(({ ses, ex, warn }) => {
+          const card = document.createElement('div');
+          card.className = 'note-feed-card' + (warn ? ' warn' : '');
+          const safeNote = ex.note.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          card.innerHTML =
+            '<div class="note-feed-top">' +
+              '<span>' + formatShortDate(ses.date) + ' · ' + ses.split + '</span>' +
+              '<span>点击编辑</span>' +
+            '</div>' +
+            '<div class="note-feed-ex">' + ex.name + '</div>' +
+            '<div class="note-feed-body">' + safeNote + '</div>';
+          card.addEventListener('click', () => {
+            editingNoteTarget = { sessionId: ses.id, exerciseId: ex.id };
+            noteModalTitle.textContent = ex.name + ' · 动作批注';
+            noteTextarea.value = ex.note || '';
+            noteOverlay.classList.add('open');
+          });
+          notesContainerEl.appendChild(card);
+        });
+      }
+
+      function switchPage(page) {
+        currentPage = page;
+        const labels = { today: '今日训练', history: '历史记录', notes: '体感批注' };
+        headerSubEl.textContent = labels[page] || '训练手账';
+        document.getElementById('pageToday').classList.toggle('active', page === 'today');
+        document.getElementById('pageHistory').classList.toggle('active', page === 'history');
+        document.getElementById('pageNotes').classList.toggle('active', page === 'notes');
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.page === page);
+        });
+        render();
+      }
+
+      function render() {
+        sampleNoticeEl.style.display = meta.isSample && sessions.length > 0 ? 'flex' : 'none';
+        if (currentPage === 'today') renderTodayPage();
+        else if (currentPage === 'history') renderHistoryPage();
+        else renderNotesPage();
+      }
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchPage(btn.dataset.page));
+      });
+
+      // Quick parse
+      function handleQuickParse() {
+        const parsed = parseQuickEntry(quickInputEl.value);
+        if (!parsed) {
+          showToast('请先输入或语音录入内容');
+          return;
+        }
+        addExerciseToSession(getTodayStr(), parsed.split, {
+          id: 'ex_' + Date.now(),
+          name: parsed.name,
+          sets: parsed.sets,
+          note: parsed.note
+        });
+        quickInputEl.value = '';
+        showToast('已记入「' + parsed.split + '」· ' + parsed.name);
+      }
+
+      document.getElementById('parseBtn').addEventListener('click', handleQuickParse);
+      quickInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleQuickParse();
+        }
+      });
+
+      // Voice input
+      let recognition = null;
+      micBtnEl.addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          quickInputEl.focus();
+          showToast('请点键盘右下角 🎤 听写，说完点「记入」');
+          return;
+        }
+        if (recognition) {
+          recognition.stop();
+          return;
+        }
+        try {
+          recognition = new SR();
+          recognition.lang = 'zh-CN';
+          recognition.interimResults = false;
+          micBtnEl.classList.add('listening');
+          recognition.onresult = (event) => {
+            quickInputEl.value = event.results[0][0].transcript;
+          };
+          recognition.onerror = () => showToast('可直接用手机键盘 🎤 听写');
+          recognition.onend = () => {
+            micBtnEl.classList.remove('listening');
+            recognition = null;
+          };
+          recognition.start();
+        } catch (err) {
+          micBtnEl.classList.remove('listening');
+          recognition = null;
+          showToast('可直接用手机键盘 🎤 听写');
+        }
+      });
+
+      // Clone last session button
+      document.getElementById('cloneLastBtn').addEventListener('click', () => {
+        if (sessions.length === 0) {
+          showToast('暂无可复用的历史训练');
+          return;
+        }
+        const sorted = sessions.slice().sort((a, b) => b.date.localeCompare(a.date));
+        cloneSessionToToday(sorted[0]);
+      });
+
+      // Timer modal
+      headerTimerBtn.addEventListener('click', () => timerOverlay.classList.add('open'));
+      document.getElementById('closeTimerBtn').addEventListener('click', () => timerOverlay.classList.remove('open'));
+      timerOverlay.addEventListener('click', (e) => {
+        if (e.target === timerOverlay) timerOverlay.classList.remove('open');
+      });
+      document.querySelectorAll('.timer-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = parseInt(btn.dataset.sec, 10);
+          startTimer(sec);
+          timerOverlay.classList.remove('open');
+          showToast('开始 ' + sec + 's 倒计时');
+        });
+      });
+      document.getElementById('stopTimerBtn').addEventListener('click', () => {
+        startTimer(0);
+        timerOverlay.classList.remove('open');
+      });
+
+      // Clear sample
+      document.getElementById('clearSampleBtn').addEventListener('click', () => {
+        sessions = [];
+        meta.isSample = false;
+        saveJSON(STORAGE_KEY, sessions);
+        saveJSON(META_KEY, meta);
+        render();
+        showToast('已清空示例训练');
+      });
+
+      // Add modal
+      function renderModalSplits() {
+        modalSplitPills.innerHTML = '';
+        SPLITS.slice(1).forEach((sp) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'split-pill' + (modalSplit === sp ? ' active' : '');
+          btn.textContent = sp;
+          btn.addEventListener('click', () => {
+            modalSplit = sp;
+            renderModalSplits();
+          });
+          modalSplitPills.appendChild(btn);
+        });
+      }
+
+      function openAddModal() {
+        addDateInput.value = getTodayStr();
+        addNameInput.value = '';
+        addWeightInput.value = '';
+        addSetsInput.value = '4';
+        addNoteInput.value = '';
+        renderModalSplits();
+        addOverlay.classList.add('open');
+      }
+
+      document.getElementById('openAddBtn').addEventListener('click', openAddModal);
+      document.getElementById('closeAddBtn').addEventListener('click', () => addOverlay.classList.remove('open'));
+      addOverlay.addEventListener('click', (e) => {
+        if (e.target === addOverlay) addOverlay.classList.remove('open');
+      });
+
+      document.getElementById('addForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = addNameInput.value.trim();
+        const weight = parseFloat(addWeightInput.value);
+        const count = parseInt(addSetsInput.value, 10) || 1;
+        const dateVal = addDateInput.value || getTodayStr();
+        const note = addNoteInput.value.trim();
+        if (!name || isNaN(weight)) return;
+        addExerciseToSession(dateVal, modalSplit, {
+          id: 'ex_' + Date.now(),
+          name,
+          sets: [{ weight, count, warmup: false, done: false }],
+          note
+        });
+        addOverlay.classList.remove('open');
+        showToast('已保存 ' + name);
+      });
+
+      // Note modal
+      document.getElementById('quickNoteTags').addEventListener('click', (e) => {
+        const tag = e.target.closest('.q-tag');
+        if (!tag) return;
+        const cur = noteTextarea.value.trim();
+        noteTextarea.value = cur ? cur + ' · ' + tag.textContent : tag.textContent;
+      });
+
+      document.getElementById('saveNoteBtn').addEventListener('click', () => {
+        if (!editingNoteTarget) return;
+        const ses = sessions.find((s) => s.id === editingNoteTarget.sessionId);
+        const ex = ses && ses.exercises.find((item) => item.id === editingNoteTarget.exerciseId);
+        if (ex) {
+          ex.note = noteTextarea.value.trim();
+          saveJSON(STORAGE_KEY, sessions);
+          render();
+          showToast('批注已更新');
+        }
+        noteOverlay.classList.remove('open');
+      });
+
+      document.getElementById('closeNoteBtn').addEventListener('click', () => noteOverlay.classList.remove('open'));
+      noteOverlay.addEventListener('click', (e) => {
+        if (e.target === noteOverlay) noteOverlay.classList.remove('open');
+      });
+
+      // Settings modal
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        clearArmed = false;
+        clearAllBtn.textContent = '清空全部记录';
+        settingsOverlay.classList.add('open');
+      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsOverlay.classList.remove('open'));
+      settingsOverlay.addEventListener('click', (e) => {
+        if (e.target === settingsOverlay) settingsOverlay.classList.remove('open');
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(sessions, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'iron-log-backup-' + getTodayStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('备份已导出');
+      });
+
+      document.getElementById('importBtn').addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed)) {
+              sessions = parsed;
+              meta.isSample = false;
+              saveJSON(STORAGE_KEY, sessions);
+              saveJSON(META_KEY, meta);
+              settingsOverlay.classList.remove('open');
+              render();
+              showToast('已导入 ' + sessions.length + ' 次训练');
+            } else {
+              showToast('备份格式不正确');
+            }
+          } catch (err) {
+            showToast('无法解析备份文件');
+          }
+          importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        if (!clearArmed) {
+          clearArmed = true;
+          clearAllBtn.textContent = '再点一次确认清空';
+          return;
+        }
+        sessions = [];
+        meta.isSample = false;
+        saveJSON(STORAGE_KEY, sessions);
+        saveJSON(META_KEY, meta);
+        settingsOverlay.classList.remove('open');
+        render();
+        showToast('已清空全部记录');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
